@@ -37,17 +37,23 @@ def obtener_photos():
 def obtener_photo_por_id():
     id_photo = _solicitar_id_photo()
     photo = get_photo_by_id(id_photo)
+
     if photo is None:
         return
 
     tabla_photo = PrettyTable(hrules=HRuleStyle.ALL)
-    tabla_photo.field_names = ['Id', 'Id Album', 'Título', 'URL']
+    tabla_photo.field_names = [
+        'Id', 'Id Album', 'Título', 'URL', 'Miniatura'
+    ]
+
     tabla_photo.add_row([
         photo['id'],
         photo['albumId'],
         photo['title'],
-        photo['url']
+        photo['url'],
+        photo['thumbnailUrl']
     ])
+
     print(tabla_photo)
 
 
@@ -55,8 +61,9 @@ def crear_photo():
     id_album = _solicitar_entero('Ingrese ID del álbum [1-100]: ')
     titulo = input('Título de la foto: ')
     url = input('URL de la foto: ')
+    miniatura = input('URL de la miniatura: ')
 
-    post_photo(id_album, titulo, url)
+    post_photo(id_album, titulo, url, miniatura)
 
 
 def actualizar_photo():
@@ -64,10 +71,11 @@ def actualizar_photo():
     id_album = _solicitar_entero('Ingrese ID del álbum [1-100]: ')
     titulo = input('Nuevo título de la foto: ')
     url = input('Nueva URL de la foto: ')
+    miniatura = input('Nueva URL de la miniatura: ')
 
-    update_photo(id_photo, id_album, titulo, url)
+    update_photo(id_photo, id_album, titulo, url, miniatura)
 
 
 def eliminar_photo():
-    id_photo = _solicitar_entero('Ingrese ID de la foto: ')
+    id_photo = _solicitar_id_photo()
     delete_photo(id_photo)
