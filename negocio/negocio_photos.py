@@ -10,7 +10,11 @@ def _respuesta_exitosa(respuesta):
 
 
 def get_photos(tabla: PrettyTable):
-    respuesta = requests.get(photos_url)
+    try:
+        respuesta = requests.get(photos_url, timeout=10)
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return tabla
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
         tabla.field_names = [
@@ -35,23 +39,29 @@ def get_photos(tabla: PrettyTable):
             ])
 
     elif _respuesta_exitosa(respuesta):
-        print('La API no devolvió fotografías.')
+        print('La API no devolvió fotos.')
     else:
-        print('No se pudieron obtener las fotografías.')
+        print('No se pudieron obtener las fotos.')
 
     return tabla
 
 
 def get_photo_by_id(photo_id):
-    respuesta = requests.get(f'{photos_url}/{photo_id}')
+    try:
+        respuesta = requests.get(
+            f'{photos_url}/{photo_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return None
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
         return respuesta.json()
 
     if _respuesta_exitosa(respuesta):
-        print(f'La API no devolvió la fotografía {photo_id}.')
+        print(f'La API no devolvió la foto {photo_id}.')
     else:
-        print(f'No se pudo obtener la fotografía {photo_id}.')
+        print(f'No se pudo obtener la foto {photo_id}.')
 
     return None
 
@@ -64,14 +74,20 @@ def post_photo(albumId, title, url, thumbnailUrl):
         'thumbnailUrl': thumbnailUrl
     }
 
-    respuesta = requests.post(photos_url, json=photo)
+    try:
+        respuesta = requests.post(
+            photos_url, json=photo, timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
-        print('Fotografía creada con éxito:')
+        print('Foto creada con éxito:')
         if respuesta.content:
-            print(f'Info de la fotografía: {respuesta.json()}')
+            print(f'Info de la foto: {respuesta.json()}')
     else:
-        print('No se pudo crear la fotografía.')
+        print('No se pudo crear la foto.')
 
 
 def update_photo(photo_id, album_id, title, url, thumbnail_url):
@@ -82,23 +98,34 @@ def update_photo(photo_id, album_id, title, url, thumbnail_url):
         'thumbnailUrl': thumbnail_url
     }
 
-    respuesta = requests.put(
-        f'{photos_url}/{photo_id}',
-        json=photo
-    )
+    try:
+        respuesta = requests.put(
+            f'{photos_url}/{photo_id}',
+            json=photo,
+            timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
-        print('Fotografía actualizada con éxito:')
+        print('Foto actualizada con éxito:')
         if respuesta.content:
-            print(f'Info de la fotografía: {respuesta.json()}')
+            print(f'Info de la foto: {respuesta.json()}')
     else:
-        print('No se pudo actualizar la fotografía.')
+        print('No se pudo actualizar la foto.')
 
 
 def delete_photo(photo_id):
-    respuesta = requests.delete(f'{photos_url}/{photo_id}')
+    try:
+        respuesta = requests.delete(
+            f'{photos_url}/{photo_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
-        print(f'Fotografía {photo_id} eliminada con éxito.')
+        print(f'Foto {photo_id} eliminada con éxito.')
     else:
-        print('No se pudo eliminar la fotografía.')
+        print('No se pudo eliminar la foto.')

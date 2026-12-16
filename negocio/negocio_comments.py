@@ -10,10 +10,17 @@ def _respuesta_exitosa(respuesta):
 
 
 def get_comments(tabla: PrettyTable):
-    respuesta = requests.get(comments_url)
+    try:
+        respuesta = requests.get(comments_url, timeout=10)
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return tabla
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
-        tabla.field_names = ['Id', 'Id Post', 'Nombre', 'Correo', 'Comentario']
+        tabla.field_names = [
+            'Id', 'Id Post', 'Nombre', 'Correo', 'Comentario'
+        ]
+
         tabla.max_width = {
             'Id': 10,
             'Id Post': 10,
@@ -40,10 +47,17 @@ def get_comments(tabla: PrettyTable):
 
 
 def get_comment_by_id(comment_id):
-    respuesta = requests.get(f'{comments_url}/{comment_id}')
+    try:
+        respuesta = requests.get(
+            f'{comments_url}/{comment_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return None
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
         return respuesta.json()
+
     if _respuesta_exitosa(respuesta):
         print(f'La API no devolvió el comentario {comment_id}.')
     else:
@@ -60,7 +74,13 @@ def post_comment(postId, name, email, body):
         'body': body
     }
 
-    respuesta = requests.post(comments_url, json=comment)
+    try:
+        respuesta = requests.post(
+            comments_url, json=comment, timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print('Comentario creado con éxito:')
@@ -78,10 +98,15 @@ def update_comment(comment_id, post_id, name, email, body):
         'body': body
     }
 
-    respuesta = requests.put(
-        f'{comments_url}/{comment_id}',
-        json=comment
-    )
+    try:
+        respuesta = requests.put(
+            f'{comments_url}/{comment_id}',
+            json=comment,
+            timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print('Comentario actualizado con éxito:')
@@ -92,7 +117,13 @@ def update_comment(comment_id, post_id, name, email, body):
 
 
 def delete_comment(comment_id):
-    respuesta = requests.delete(f'{comments_url}/{comment_id}')
+    try:
+        respuesta = requests.delete(
+            f'{comments_url}/{comment_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print(f'Comentario {comment_id} eliminado con éxito.')

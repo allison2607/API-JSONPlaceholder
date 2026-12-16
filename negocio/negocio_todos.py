@@ -10,10 +10,16 @@ def _respuesta_exitosa(respuesta):
 
 
 def get_todos(tabla: PrettyTable):
-    respuesta = requests.get(todos_url)
+    try:
+        respuesta = requests.get(todos_url, timeout=10)
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return tabla
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
-        tabla.field_names = ['Id', 'Id Usuario', 'Título', 'Completado']
+        tabla.field_names = [
+            'Id', 'Id Usuario', 'Título', 'Completado'
+        ]
         tabla.max_width = {
             'Id': 10,
             'Id Usuario': 10,
@@ -38,10 +44,17 @@ def get_todos(tabla: PrettyTable):
 
 
 def get_todo_by_id(todo_id):
-    respuesta = requests.get(f'{todos_url}/{todo_id}')
+    try:
+        respuesta = requests.get(
+            f'{todos_url}/{todo_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return None
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
         return respuesta.json()
+
     if _respuesta_exitosa(respuesta):
         print(f'La API no devolvió la tarea {todo_id}.')
     else:
@@ -57,7 +70,13 @@ def post_todo(userId, title, completed):
         'completed': completed
     }
 
-    respuesta = requests.post(todos_url, json=todo)
+    try:
+        respuesta = requests.post(
+            todos_url, json=todo, timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print('Tarea creada con éxito:')
@@ -74,7 +93,15 @@ def update_todo(todo_id, user_id, title, completed):
         'completed': completed
     }
 
-    respuesta = requests.put(f'{todos_url}/{todo_id}', json=todo)
+    try:
+        respuesta = requests.put(
+            f'{todos_url}/{todo_id}',
+            json=todo,
+            timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print('Tarea actualizada con éxito:')
@@ -85,7 +112,13 @@ def update_todo(todo_id, user_id, title, completed):
 
 
 def delete_todo(todo_id):
-    respuesta = requests.delete(f'{todos_url}/{todo_id}')
+    try:
+        respuesta = requests.delete(
+            f'{todos_url}/{todo_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print(f'Tarea {todo_id} eliminada con éxito.')

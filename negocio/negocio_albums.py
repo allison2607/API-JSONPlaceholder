@@ -13,11 +13,11 @@ def get_albums(tabla: PrettyTable):
     respuesta = requests.get(albums_url)
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
-        tabla.field_names = ['Id', 'Id usuario', 'titulo']
+        tabla.field_names = ['Id', 'Id Usuario', 'Título']
         tabla.max_width = {
             'Id': 10,
-            'Id usuario': 10,
-            'titulo':30
+            'Id Usuario': 10,
+            'Título': 30
         }
 
         for album in respuesta.json():
@@ -28,9 +28,9 @@ def get_albums(tabla: PrettyTable):
             ])
 
     elif _respuesta_exitosa(respuesta):
-        print('La API no devolvió albumes.')
+        print('La API no devolvió álbumes.')
     else:
-        print('No se pudieron obtener los albumes.')
+        print('No se pudieron obtener los álbumes.')
 
     return tabla
 
@@ -40,54 +40,54 @@ def get_album_by_id(album_id):
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
         return respuesta.json()
+
     if _respuesta_exitosa(respuesta):
-        print(f'La API no devolvió el album {album_id}.')
+        print(f'La API no devolvió el álbum {album_id}.')
     else:
-        print(f'No se pudo obtener el album {album_id}.')
+        print(f'No se pudo obtener el álbum {album_id}.')
 
     return None
 
 
-def post_album(Userid,title):
-    comment = {
-        'Userid': Userid,
-        'Title': title
+def post_album(userId, title):
+    album = {
+        'userId': userId,
+        'title': title
     }
 
-    respuesta = requests.post(albums_url, json=comment)
+    respuesta = requests.post(albums_url, json=album)
 
     if _respuesta_exitosa(respuesta):
-        print('album creado con éxito:')
+        print('Álbum creado con éxito:')
         if respuesta.content:
-            print(f'Info del album: {respuesta.json()}')
+            print(f'Info del álbum: {respuesta.json()}')
     else:
-        print('No se pudo crear el album.')
+        print('No se pudo crear el álbum.')
 
 
-def update_album(album_id, UserId, title):
-    comment = {
-        'album_id': album_id,
-        'UserId': UserId,
+def update_album(album_id, user_id, title):
+    album = {
+        'userId': user_id,
         'title': title
     }
 
     respuesta = requests.put(
         f'{albums_url}/{album_id}',
-        json=comment
+        json=album
     )
 
     if _respuesta_exitosa(respuesta):
-        print('Album actualizado con éxito:')
+        print('Álbum actualizado con éxito:')
         if respuesta.content:
-            print(f'Info del album: {respuesta.json()}')
+            print(f'Info del álbum: {respuesta.json()}')
     else:
-        print('No se pudo actualizar el album.')
+        print('No se pudo actualizar el álbum.')
 
 
 def delete_album(album_id):
     respuesta = requests.delete(f'{albums_url}/{album_id}')
 
     if _respuesta_exitosa(respuesta):
-        print(f'album {album_id} eliminado con éxito.')
+        print(f'Álbum {album_id} eliminado con éxito.')
     else:
-        print('No se pudo eliminar el album.')
+        print('No se pudo eliminar el álbum.')

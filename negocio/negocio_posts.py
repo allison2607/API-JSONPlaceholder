@@ -9,20 +9,32 @@ def _respuesta_exitosa(respuesta):
     return 200 <= respuesta.status_code < 300
 
 
-def get_posts(tabla:PrettyTable):
-    respuesta = requests.get(posts_url)
+def get_posts(tabla: PrettyTable):
+    try:
+        respuesta = requests.get(posts_url, timeout=10)
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return tabla
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
-        tabla.field_names = ['Id','Id Usuario','Título','Contenido']
+        tabla.field_names = [
+            'Id', 'Id Usuario', 'Título', 'Contenido'
+        ]
         tabla.max_width = {
-            'Id':10,
-            'Id Usuario':10,
-            'Título':30,
-            'Contenido':100
+            'Id': 10,
+            'Id Usuario': 10,
+            'Título': 30,
+            'Contenido': 100
         }
-        
+
         for post in respuesta.json():
-            tabla.add_row([post['id'], post['userId'], post['title'], post['body']])
+            tabla.add_row([
+                post['id'],
+                post['userId'],
+                post['title'],
+                post['body']
+            ])
+
     elif _respuesta_exitosa(respuesta):
         print('La API no devolvió publicaciones.')
     else:
@@ -32,10 +44,17 @@ def get_posts(tabla:PrettyTable):
 
 
 def get_post_by_id(post_id):
-    respuesta = requests.get(f'{posts_url}/{post_id}')
+    try:
+        respuesta = requests.get(
+            f'{posts_url}/{post_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return None
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
         return respuesta.json()
+
     if _respuesta_exitosa(respuesta):
         print(f'La API no devolvió la publicación {post_id}.')
     else:
@@ -46,11 +65,18 @@ def get_post_by_id(post_id):
 
 def post_posts(userId, title, body):
     post = {
-        'userId':userId,
-        'title':title,
-        'body':body
+        'userId': userId,
+        'title': title,
+        'body': body
     }
-    respuesta = requests.post(posts_url,json=post)
+
+    try:
+        respuesta = requests.post(
+            posts_url, json=post, timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print('Publicación creada con éxito:')
@@ -59,14 +85,23 @@ def post_posts(userId, title, body):
     else:
         print('No se pudo crear la publicación.')
 
+
 def update_post(post_id, user_id, title, body):
-    """Actualiza los datos de una publicación existente."""
     post = {
-        'userId':user_id,
-        'title':title,
-        'body':body
+        'userId': user_id,
+        'title': title,
+        'body': body
     }
-    respuesta = requests.put(f'{posts_url}/{post_id}', json=post)
+
+    try:
+        respuesta = requests.put(
+            f'{posts_url}/{post_id}',
+            json=post,
+            timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print('Publicación actualizada con éxito:')
@@ -75,9 +110,15 @@ def update_post(post_id, user_id, title, body):
     else:
         print('No se pudo actualizar la publicación.')
 
+
 def delete_post(post_id):
-    """Elimina la publicación indicada por su ID."""
-    respuesta = requests.delete(f'{posts_url}/{post_id}')
+    try:
+        respuesta = requests.delete(
+            f'{posts_url}/{post_id}', timeout=10
+        )
+    except requests.RequestException:
+        print('Error de conexión con la API.')
+        return
 
     if _respuesta_exitosa(respuesta):
         print(f'Publicación {post_id} eliminada con éxito.')

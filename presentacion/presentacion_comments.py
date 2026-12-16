@@ -18,12 +18,34 @@ def solicitar_entero(mensaje):
             print('Ingrese un número entero válido.')
 
 
+def _solicitar_texto(mensaje):
+    while True:
+        texto = input(mensaje).strip()
+
+        if texto:
+            return texto
+
+        print('Este campo no puede estar vacío.')
+
+
 def _solicitar_id_comment():
     while True:
-        id_comment = solicitar_entero('Ingrese ID del comentario [1-500]: ')
+        id_comment = solicitar_entero(
+            'Ingrese ID del comentario [1-500]: '
+        )
         if 1 <= id_comment <= 500:
             return id_comment
         print('El ID del comentario debe estar entre 1 y 500.')
+
+
+def _solicitar_id_post():
+    while True:
+        id_post = solicitar_entero(
+            'Ingrese ID de la publicación [1-100]: '
+        )
+        if 1 <= id_post <= 100:
+            return id_post
+        print('El ID de la publicación debe estar entre 1 y 100.')
 
 
 def obtener_comments():
@@ -58,20 +80,20 @@ def obtener_comment_por_id():
 
 
 def crear_comment():
-    id_post = solicitar_entero('Ingrese ID de la publicación [1-100]: ')
-    nombre = input('Nombre del comentario: ')
-    correo = input('Correo electrónico: ')
-    contenido = input('Contenido del comentario: ')
+    id_post = _solicitar_id_post()
+    nombre = _solicitar_texto('Nombre del comentario: ')
+    correo = _solicitar_texto('Correo electrónico: ')
+    contenido = _solicitar_texto('Contenido del comentario: ')
 
     post_comment(id_post, nombre, correo, contenido)
 
 
 def actualizar_comment():
     id_comment = _solicitar_id_comment()
-    id_post = solicitar_entero('Ingrese ID de la publicación [1-100]: ')
-    nombre = input('Nuevo nombre: ')
-    correo = input('Nuevo correo electrónico: ')
-    contenido = input('Nuevo contenido: ')
+    id_post = _solicitar_id_post()
+    nombre = _solicitar_texto('Nuevo nombre: ')
+    correo = _solicitar_texto('Nuevo correo electrónico: ')
+    contenido = _solicitar_texto('Nuevo contenido: ')
 
     update_comment(
         id_comment,

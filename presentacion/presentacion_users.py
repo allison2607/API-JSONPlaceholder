@@ -3,11 +3,12 @@ from prettytable import PrettyTable, HRuleStyle
 
 from negocio.negocio_users import (
     get_users,
-    get_usuario_by_id,
+    get_usuario_by_id as buscar_usuario_por_id,
     post_user,
     update_user,
     delete_user
 )
+
 
 def _solicitar_entero(mensaje):
     while True:
@@ -17,9 +18,21 @@ def _solicitar_entero(mensaje):
             print('Ingrese un número entero válido.')
 
 
-def get_usuario_by_id():
+def _solicitar_texto(mensaje):
     while True:
-        id_user = _solicitar_entero('Ingrese ID del usuario [1-10]: ')
+        texto = input(mensaje).strip()
+
+        if texto:
+            return texto
+
+        print('Este campo no puede estar vacío.')
+
+
+def _solicitar_id_user():
+    while True:
+        id_user = _solicitar_entero(
+            'Ingrese ID del usuario [1-10]: '
+        )
 
         if 1 <= id_user <= 10:
             return id_user
@@ -36,8 +49,8 @@ def obtener_users():
 
 
 def obtener_user_por_id():
-    id_user = get_usuario_by_id()
-    user = get_usuario_by_id(id_user)
+    id_user = _solicitar_id_user()
+    user = buscar_usuario_por_id(id_user)
 
     if user is None:
         return
@@ -61,23 +74,26 @@ def obtener_user_por_id():
 
 
 def crear_user():
-    usuario = input('Nombre de usuario: ')
-    correo = input('Correo electrónico: ')
-    telefono = input('Teléfono: ')
-    sitio_web = input('Sitio web: ')
+    nombre = _solicitar_texto('Nombre completo: ')
+    usuario = _solicitar_texto('Nombre de usuario: ')
+    correo = _solicitar_texto('Correo electrónico: ')
+    telefono = _solicitar_texto('Teléfono: ')
+    sitio_web = _solicitar_texto('Sitio web: ')
 
-    post_user(usuario, correo, telefono, sitio_web)
+    post_user(nombre, usuario, correo, telefono, sitio_web)
 
 
 def actualizar_user():
-    id_user = get_usuario_by_id()
-    usuario = input('Nuevo nombre de usuario: ')
-    correo = input('Nuevo correo electrónico: ')
-    telefono = input('Nuevo teléfono: ')
-    sitio_web = input('Nuevo sitio web: ')
+    id_user = _solicitar_id_user()
+    nombre = _solicitar_texto('Nuevo nombre completo: ')
+    usuario = _solicitar_texto('Nuevo nombre de usuario: ')
+    correo = _solicitar_texto('Nuevo correo electrónico: ')
+    telefono = _solicitar_texto('Nuevo teléfono: ')
+    sitio_web = _solicitar_texto('Nuevo sitio web: ')
 
     update_user(
         id_user,
+        nombre,
         usuario,
         correo,
         telefono,
@@ -86,5 +102,5 @@ def actualizar_user():
 
 
 def eliminar_user():
-    id_user = get_usuario_by_id()
+    id_user = _solicitar_id_user()
     delete_user(id_user)

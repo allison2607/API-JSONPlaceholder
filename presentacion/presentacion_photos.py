@@ -18,12 +18,36 @@ def _solicitar_entero(mensaje):
             print('Ingrese un número entero válido.')
 
 
+def _solicitar_texto(mensaje):
+    while True:
+        texto = input(mensaje).strip()
+
+        if texto:
+            return texto
+
+        print('Este campo no puede estar vacío.')
+
+
 def _solicitar_id_photo():
     while True:
-        id_photo = _solicitar_entero('Ingrese ID de la foto [1-5000]: ')
+        id_photo = _solicitar_entero(
+            'Ingrese ID de la foto [1-5000]: '
+        )
         if 1 <= id_photo <= 5000:
             return id_photo
+
         print('El ID de la foto debe estar entre 1 y 5000.')
+
+
+def _solicitar_id_album():
+    while True:
+        id_album = _solicitar_entero(
+            'Ingrese ID del álbum [1-100]: '
+        )
+        if 1 <= id_album <= 100:
+            return id_album
+
+        print('El ID del álbum debe estar entre 1 y 100.')
 
 
 def obtener_photos():
@@ -58,20 +82,20 @@ def obtener_photo_por_id():
 
 
 def crear_photo():
-    id_album = _solicitar_entero('Ingrese ID del álbum [1-100]: ')
-    titulo = input('Título de la foto: ')
-    url = input('URL de la foto: ')
-    miniatura = input('URL de la miniatura: ')
+    id_album = _solicitar_id_album()
+    titulo = _solicitar_texto('Título de la foto: ')
+    url = _solicitar_texto('URL de la foto: ')
+    miniatura = _solicitar_texto('URL de la miniatura: ')
 
     post_photo(id_album, titulo, url, miniatura)
 
 
 def actualizar_photo():
     id_photo = _solicitar_id_photo()
-    id_album = _solicitar_entero('Ingrese ID del álbum [1-100]: ')
-    titulo = input('Nuevo título de la foto: ')
-    url = input('Nueva URL de la foto: ')
-    miniatura = input('Nueva URL de la miniatura: ')
+    id_album = _solicitar_id_album()
+    titulo = _solicitar_texto('Nuevo título de la foto: ')
+    url = _solicitar_texto('Nueva URL de la foto: ')
+    miniatura = _solicitar_texto('Nueva URL de la miniatura: ')
 
     update_photo(id_photo, id_album, titulo, url, miniatura)
 

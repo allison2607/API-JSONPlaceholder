@@ -1,4 +1,6 @@
+
 from auxiliares.menus import grupos
+
 from presentacion.presentacion_posts import (
     obtener_posts,
     obtener_post_por_id,
@@ -22,6 +24,7 @@ from presentacion.presentacion_users import (
     actualizar_user,
     eliminar_user
 )
+
 from presentacion.presentacion_albums import (
     obtener_albums,
     obtener_album_por_id,
@@ -46,6 +49,7 @@ from presentacion.presentacion_comments import (
     eliminar_comment
 )
 
+
 def menu_posts():
     acciones = {
         "1": ("GET (todas)", obtener_posts),
@@ -57,17 +61,25 @@ def menu_posts():
 
     while True:
         print("\n=== Operaciones de posts ===")
+
         for opcion, (metodo, _) in acciones.items():
             print(f"{opcion}. {metodo}")
+
         print("6. Volver al menú principal")
 
         seleccion = input("Seleccione una operación [1-6]: ").strip()
+
         if seleccion == "6":
             return
+
         if seleccion in acciones:
-            acciones[seleccion][1]()
+            try:
+                acciones[seleccion][1]()
+            except Exception as error:
+                print(f"Error al ejecutar la operación: {error}")
         else:
             print("Opción no válida. Intente nuevamente.")
+
 
 def menu_todos():
     acciones = {
@@ -80,18 +92,25 @@ def menu_todos():
 
     while True:
         print("\n=== Operaciones de todos ===")
+
         for opcion, (metodo, _) in acciones.items():
             print(f"{opcion}. {metodo}")
+
         print("6. Volver al menú principal")
 
         seleccion = input("Seleccione una operación [1-6]: ").strip()
 
         if seleccion == "6":
             return
+
         if seleccion in acciones:
-            acciones[seleccion][1]()
+            try:
+                acciones[seleccion][1]()
+            except Exception as error:
+                print(f"Error al ejecutar la operación: {error}")
         else:
             print("Opción no válida. Intente nuevamente.")
+
 
 def menu_users():
     acciones = {
@@ -116,7 +135,10 @@ def menu_users():
             return
 
         if seleccion in acciones:
-            acciones[seleccion][1]()
+            try:
+                acciones[seleccion][1]()
+            except Exception as error:
+                print(f"Error al ejecutar la operación: {error}")
         else:
             print("Opción no válida. Intente nuevamente.")
 
@@ -144,9 +166,13 @@ def menu_photos():
             return
 
         if seleccion in acciones:
-            acciones[seleccion][1]()
+            try:
+                acciones[seleccion][1]()
+            except Exception as error:
+                print(f"Error al ejecutar la operación: {error}")
         else:
             print("Opción no válida. Intente nuevamente.")
+
 
 def menu_comments():
     acciones = {
@@ -171,9 +197,13 @@ def menu_comments():
             return
 
         if seleccion in acciones:
-            acciones[seleccion][1]()
+            try:
+                acciones[seleccion][1]()
+            except Exception as error:
+                print(f"Error al ejecutar la operación: {error}")
         else:
             print("Opción no válida. Intente nuevamente.")
+
 
 def menu_albums():
     acciones = {
@@ -198,20 +228,35 @@ def menu_albums():
             return
 
         if seleccion in acciones:
-            acciones[seleccion][1]()
+            try:
+                acciones[seleccion][1]()
+            except Exception as error:
+                print(f"Error al ejecutar la operación: {error}")
         else:
             print("Opción no válida. Intente nuevamente.")
+
 
 def menu_principal():
     while True:
         print("\n=== Menú principal ===")
+
         for opcion, grupo in grupos.items():
             print(f"{opcion}. {grupo}")
 
-        seleccion = input("Seleccione el grupo de datos [1-6]: ").strip()
+        print("7. Salir")
+
+        seleccion = input(
+            "Seleccione el grupo de datos [1-7]: "
+        ).strip()
+
+        if seleccion == "7":
+            print("Saliendo del programa...")
+            break
+
         if seleccion in grupos:
             grupo = grupos[seleccion]
             print(f"Grupo seleccionado: {grupo}")
+
             if grupo == "posts":
                 menu_posts()
             elif grupo == "todos":
@@ -225,15 +270,5 @@ def menu_principal():
             elif grupo == "albums":
                 menu_albums()
 
-                continue
-            else:
-                print(
-                    f"Las operaciones para '{grupo}' deben ser implementadas "
-                    "por los estudiantes."
-                )
-            return grupo
-
-        print("Opción no válida. Intente nuevamente.")
-
-
-
+        else:
+            print("Opción no válida. Intente nuevamente.")
